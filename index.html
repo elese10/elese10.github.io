@@ -1,225 +1,2267 @@
 <!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#FAF9F6">
-    <meta name="description" content="Portfolio de Ezequiel Carcamo, desarrollador web junior.">
-    <title>Ezequiel Carcamo | Desarrollador web</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23181818'/%3E%3Ctext x='9' y='44' font-family='Arial,sans-serif' font-size='32' font-weight='700' fill='%23FAF9F6'%3Eec%3C/text%3E%3Ccircle cx='51' cy='42' r='4' fill='%23C63E1B'/%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-    <script src="js/main.js" defer></script>
-</head>
-<body>
-    <a class="skip-link" href="#main">Saltar al contenido</a>
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <header class="site-header">
-        <a class="ec" href="#home" aria-label="Ezequiel Carcamo, inicio">ec.</a>
-        <span class="mobile-label" aria-hidden="true">PORTFOLIO</span>
-        <nav class="site-nav" aria-label="Navegación principal">
-            <a class="is-current" href="#home" aria-current="page">Inicio</a>
-            <a href="#proyectos">Proyectos</a>
-            <a href="#stack">Stack</a>
-            <a href="#formacion">Formación</a>
-            <a class="nav-contact" href="mailto:ezequielcarcamo49@gmail.com" class="social-link">Hablemos ↗</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portafolio de Ezequiel Carcamo — Técnico en Programación y Estudiante de Licenciatura en Sistemas de Información. Especializado en Backend, APIs REST, SQL y desarrollo Full Stack."
+    />
+    <title>Ezequiel Carcamo — Full Stack & Backend Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Fondo ambiental de líneas (data bus) y barra de progreso -->
+    <canvas id="busCanvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow" id="ambientGlowPrimary" aria-hidden="true"></div>
+    <div
+      class="ambient-glow-secondary"
+      id="ambientGlowSecondary"
+      aria-hidden="true"
+    ></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Navegación -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#inicio" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Ezequiel Carcamo</span>
+        </a>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+          <div class="nav-menu-links">
+            <a
+              href="#inicio"
+              class="nav-link active"
+              style="--nav-idx: 0"
+              data-i18n="nav.home"
+              >Inicio</a
+            >
+            <a
+              href="#proyectos"
+              class="nav-link"
+              style="--nav-idx: 1"
+              data-i18n="nav.projects"
+              >Proyectos</a
+            >
+            <a
+              href="#stack"
+              class="nav-link"
+              style="--nav-idx: 2"
+              data-i18n="nav.stack"
+              >Stack</a
+            >
+            <a
+              href="#trayectoria"
+              class="nav-link"
+              style="--nav-idx: 3"
+              data-i18n="nav.journey"
+              >Trayectoria</a
+            >
+            <a
+              href="#contacto"
+              class="nav-link"
+              style="--nav-idx: 4"
+              data-i18n="nav.contact"
+              >Contacto</a
+            >
+          </div>
+
+          <div class="nav-drawer-footer">
+            <div class="drawer-status">
+              <span class="pulse-led" aria-hidden="true"></span>
+              <span data-i18n="nav.available">Disponible</span>
+            </div>
+            <div class="drawer-socials">
+              <a
+                href="https://github.com/elese10"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="drawer-social-link"
+                >GitHub ↗</a
+              >
+              <a
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="drawer-social-link"
+                >LinkedIn ↗</a
+              >
+            </div>
+          </div>
         </nav>
+
+        <div class="nav-actions">
+          <div
+            class="lang-switch"
+            data-active="es"
+            role="group"
+            aria-label="Selector de idioma"
+          >
+            <span class="lang-slider" aria-hidden="true"></span>
+            <button type="button" class="lang-btn active" data-lang="es">
+              ES
+            </button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+
+          <div class="status-badge">
+            <span class="pulse-led" aria-hidden="true"></span>
+            <span data-i18n="nav.available">Disponible</span>
+          </div>
+
+          <a
+            href="https://github.com/elese10"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="GitHub de Ezequiel Carcamo"
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+              />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
     </header>
-    <main id="main">
-        <section class="hero" id="home" aria-labelledby="hero-name">
-            <div class="hero-identity">
-                <p class="eyebrow">DESARROLLADOR FULL STACK JUNIOR</p>
-                <h1 id="hero-name"><span>EZEQUIEL</span><span>CARCAMO</span></h1>
+    <div class="nav-drawer-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+    <main>
+      <!-- HERO -->
+      <section id="inicio" class="hero">
+        <div class="container">
+          <div class="hero-layout">
+            <div>
+              <div class="hero-pills">
+                <span class="pill-accent shimmer-pill" data-i18n="hero.role"
+                  >Junior Full Stack &amp; Backend</span
+                >
+                <span class="pill-subtle">Argentina</span>
+              </div>
+
+              <h1 class="hero-title" data-split-text data-i18n="hero.title">
+                Hola, soy Ezequiel Carcamo.
+              </h1>
+              <p class="hero-subtitle" data-i18n="hero.subtitle">
+                Técnico en Programación · Estudiante de Licenciatura en Sistemas
+                de Información
+              </p>
+              <p class="hero-lead" data-i18n="hero.lead">
+                Diseño y construyo aplicaciones web completas con foco en APIs
+                REST, bases de datos relacionales SQL e interfaces limpias y
+                precisas.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#proyectos" class="btn btn-primary magnetic-btn">
+                  <span data-i18n="hero.ctaProjects">Explorar proyectos</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+
+                <a
+                  href="https://github.com/elese10"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-glass magnetic-btn"
+                >
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                  <span data-i18n="hero.ctaGithub">Ver GitHub</span>
+                </a>
+
+                <a
+                  href="#contacto"
+                  class="btn btn-ghost magnetic-btn"
+                  data-i18n="hero.ctaContact"
+                  >Contactar</a
+                >
+              </div>
             </div>
-            <p class="hero-copy">Me interesa transformar problemas en experiencias simples. Busco nuevas oportunidades para crear, aprender y aportar en equipo.</p>
-            <p class="hero-education">Técnico en Programación.<br>Estudiante de Licenciatura en<br class="desktop-break"> Sistemas de Información.</p>
-            <div class="hero-actions">
-                <div class="primary-actions">
-                    <a class="button button-primary" href="#proyectos">Ver proyectos ↗</a>
-                    <a class="button button-outline" href="assets/CV Ezequiel Carcamo - Español.pdf" download="cv_ezequielCarcamo.pdf">Descargar CV ↓</a>
+
+            <!-- Terminal interactiva -->
+            <div class="terminal-card spotlight-card">
+              <div class="terminal-scanline" aria-hidden="true"></div>
+              <div class="terminal-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
                 </div>
-                <div class="social-links">
-                    <a href="https://github.com/elese10">GitHub ↗</a>
-                    <a href="https://www.linkedin.com/in/ezequiel-carcamo/">LinkedIn ↗</a>
-                    <a href="mailto:ezequielcarcamo49@gmail.com" class="social-link">Mail ↗</a>
+                <div
+                  class="terminal-tabs"
+                  role="tablist"
+                  aria-label="Vista de terminal"
+                >
+                  <button
+                    type="button"
+                    class="term-tab active"
+                    data-tab="json"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    profile.json
+                  </button>
+                  <button
+                    type="button"
+                    class="term-tab"
+                    data-tab="cli"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    terminal
+                  </button>
                 </div>
+                <span class="status-200">200 OK</span>
+              </div>
+
+              <div class="terminal-body">
+                <div class="tab-panel active" id="panel-json" role="tabpanel">
+                  <pre
+                    class="json-view"
+                    id="jsonDisplay"
+                  ><code><span class="j-punct">{</span>
+  <span class="j-key">"nombre"</span><span class="j-punct">:</span> <span class="j-str">"Ezequiel Carcamo"</span><span class="j-punct">,</span>
+  <span class="j-key">"perfil"</span><span class="j-punct">:</span> <span class="j-str">"Full Stack / Backend Junior"</span><span class="j-punct">,</span>
+  <span class="j-key">"foco"</span><span class="j-punct">: [</span><span class="j-str">"APIs REST"</span><span class="j-punct">,</span> <span class="j-str">"SQL / MySQL"</span><span class="j-punct">,</span> <span class="j-str">"JavaScript"</span><span class="j-punct">],</span>
+  <span class="j-key">"carrera"</span><span class="j-punct">:</span> <span class="j-str">"Lic. en Sistemas (2.º año)"</span><span class="j-punct">,</span>
+  <span class="j-key">"ingles"</span><span class="j-punct">:</span> <span class="j-str">"B2 · Certificado Cambridge"</span><span class="j-punct">,</span>
+  <span class="j-key">"disponible"</span><span class="j-punct">:</span> <span class="j-bool">true</span>
+<span class="j-punct">}</span></code></pre>
+                </div>
+
+                <div class="tab-panel" id="panel-cli" role="tabpanel">
+                  <div class="cli-output" id="cliOutput">
+                    <p class="cli-line" id="cliWelcome">
+                      Consola lista. Escribí
+                      <span class="cmd-tag">help</span> para ver los comandos.
+                    </p>
+                  </div>
+                  <form class="cli-form" id="cliForm" autocomplete="off">
+                    <span class="cli-prompt">ezequiel@dev:~$</span>
+                    <input
+                      type="text"
+                      id="cliInput"
+                      placeholder="Probá: whoami, stack, proyectos..."
+                      aria-label="Comando de terminal"
+                    />
+                  </form>
+                </div>
+              </div>
             </div>
-            <footer class="hero-footer">
-                <span>EC / PORTFOLIO PERSONAL</span>
-                <a class="footer-explore" href="#proyectos">01 — 04</a>
-            </footer>
-        </section>
-        <section class="projects" id="proyectos" aria-labelledby="projects-title">
-            <p class="section-eyebrow" data-reveal>02 / PROYECTOS</p>
-            <h2 class="projects-title" id="projects-title" data-split>Menos teoría. Más construir.</h2>
-            <p class="projects-intro" data-reveal>Puedes abrir un proyecto para ver el contexto, las decisiones y los enlaces disponibles.</p>
-            <div class="projects-grid">
-                <article class="project-card" data-reveal>
-                    <div class="project-media">
-                        <img src="assets/images/gamedata_img.png" alt="" width="544" height="330" loading="lazy">
-                    </div>
-                    <h3 class="project-title">01 / GameData</h3>
-                    <p class="project-text">Biblioteca de juegos con reseñas y listas.</p>
-                    <p class="project-tech">PHP · MySQL · JavaScript</p>
-                    <div class="project-actions">
-                        <a class="button" href="#project-modal" data-project="gamedata">Ver proyecto ↗</a>
-                        <a class="button" href="https://github.com/elese10/GameData" target="_blank" rel="noopener">Ver repo ↗</a>
-                    </div>
-                </article>
-                <article class="project-card" data-reveal>
-                    <div class="project-media">
-                        <img src="assets/images/sobremesa_img.png" alt="" width="544" height="330" loading="lazy">
-                    </div>
-                    <h3 class="project-title">02 / Sobremesa</h3>
-                    <p class="project-text">Truco web con lógica de juego.</p>
-                    <p class="project-tech">JavaScript</p>
-                    <div class="project-actions">
-                        <a class="button" href="#project-modal" data-project="sobremesa">Ver proyecto ↗</a>
-                        <a class="button" href="https://github.com/elese10/Sobremesa" target="_blank" rel="noopener">Ver repo ↗</a>
-                    </div>
-                </article>
-                <article class="project-card" data-reveal>
-                    <div class="project-media">
-                        <div class="terminal" role="img" aria-label="Animación de una mini shell en C ejecutando comandos">
-                            <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><b>mini-shell</b></div>
-                            <div class="terminal-body" aria-hidden="true"></div>
-                        </div>
-                    </div>
-                    <h3 class="project-title">03 / Próximo proyecto · C</h3>
-                    <p class="project-text">Idea: mini shell en C.</p>
-                    <p class="project-tech">C · POSIX</p>
-                    <div class="project-actions">
-                        <a class="button" href="#project-modal" data-project="minishell">Ver proyecto ↗</a>
-                        <span class="button" aria-disabled="true">Sin repo</span>
-                    </div>
-                </article>
+          </div>
+
+          <!-- Pilares destacados -->
+          <div class="hero-pillars">
+            <div class="pillar-card spotlight-card reveal" data-delay="0">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="pillar-kicker" data-i18n="pillars.p1Tag"
+                  >Arquitectura &amp; Datos</span
+                >
+                <h2 class="pillar-title" data-i18n="pillars.p1Title">
+                  APIs REST &amp; SQL
+                </h2>
+                <p class="pillar-desc" data-i18n="pillars.p1Desc">
+                  Endpoints seguros, autenticación por tokens y modelado
+                  relacional en MySQL.
+                </p>
+              </div>
             </div>
-            <p class="projects-count">02 — 04</p>
-        </section>
-        <section class="stack" id="stack" aria-labelledby="stack-title">
-            <div class="stack-head">
-                <p class="section-eyebrow" data-reveal>03 / STACK Y HERRAMIENTAS</p>
-                <h2 class="section-title" id="stack-title" data-split>Mi caja de<br>herramientas.</h2>
-                <br><br><br class="desktop-break"> Estas son las tecnologías con las que<br class="desktop-break"> exploro, practico y construyo.</p>
-            </div> 
-            <div class="stack-grid" data-stagger>
-                <div class="stack-col" data-reveal>
-                    <h3 class="stack-label">01 / FRONTEND</h3>
-                    <ul class="stack-list">
-                        <li>HTML · CSS</li>
-                        <li>JavaScript</li>
-                        <li>React.js</li>
-                    </ul>
-                </div>
-                <div class="stack-col" data-reveal>
-                    <h3 class="stack-label">02 / BACKEND</h3>
-                    <ul class="stack-list">
-                        <li>Python</li>
-                        <li>PHP</li>
-                        <li>C</li>
-                        <li>Node.js</li>
-                    </ul>
-                </div>
-                <div class="stack-col stack-col--data" data-reveal>
-                    <h3 class="stack-label">03 / DATOS</h3>
-                    <ul class="stack-list">
-                        <li>Bases de datos · SQL</li>
-                        <li>Modelado entidad-relación</li>
-                        <li>Diagramas de entidad-relación</li>
-                    </ul>
-                </div>
-                <div class="stack-col" data-reveal>
-                    <h3 class="stack-label">04 / HERRAMIENTAS</h3>
-                    <ul class="stack-list">
-                        <li>Git · GitHub</li>
-                        <li>Figma · Miro · Lucidchart</li>
-                        <li>Windows</li>
-                        <li>Linux / Fedora</li>
-                    </ul>
-                </div>
+
+            <div class="pillar-card spotlight-card reveal" data-delay="70">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="pillar-kicker" data-i18n="pillars.p2Tag"
+                  >Certificación Internacional</span
+                >
+                <h2 class="pillar-title" data-i18n="pillars.p2Title">
+                  Inglés Nivel B2
+                </h2>
+                <p class="pillar-desc" data-i18n="pillars.p2Desc">
+                  Cambridge English Test. Comunicación técnica fluida y lectura
+                  de documentación.
+                </p>
+              </div>
             </div>
-            <div class="stack-footer">
-                <p class="stack-footer-title">Siempre hay una herramienta nueva por aprender.</p>
-                <a class="stack-link" href="#formacion">Formación y contacto <span aria-hidden="true">↓</span></a>
-                <p class="section-count">03 — 04</p>
+
+            <div class="pillar-card spotlight-card reveal" data-delay="140">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="pillar-kicker" data-i18n="pillars.p3Tag"
+                  >Formación Continua</span
+                >
+                <h2 class="pillar-title" data-i18n="pillars.p3Title">
+                  Lic. en Sistemas (2.º año)
+                </h2>
+                <p class="pillar-desc" data-i18n="pillars.p3Desc">
+                  Universidad Champagnat · Egresado como Técnico en
+                  Programación.
+                </p>
+              </div>
             </div>
-        </section>
-        <section class="about" id="formacion" aria-labelledby="about-title">
-            <div class="about-layout">
-                <div class="about-main">
-                    <p class="section-eyebrow" data-reveal>04 / SOBRE MÍ Y FORMACIÓN</p>
-                    <h2 class="section-title" id="about-title" data-split>En formación.<br>En movimiento.</h2>
-                    <div class="about-summary" data-reveal>
-                        <p class="about-lead">Soy Ezequiel, desarrollador full stack junior, con formación técnica <br> y ganas de seguir construyendo.</p>
-                        <p class="about-text">Durante mis pasantías en fábrica participé en tareas de automatización y mantenimiento de sistemas.</p>
-                        <div class="tags">
-                            <span class="tag">Curiosidad</span>
-                            <span class="tag">Aprendizaje continuo</span>
-                            <span class="tag">Trabajo en equipo</span>
-                        </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROYECTOS -->
+      <section id="proyectos" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker" data-i18n="projects.kicker"
+                >Selección de trabajos</span
+              >
+              <h2
+                class="section-title"
+                data-split-text
+                data-i18n="projects.title"
+              >
+                Proyectos Destacados
+              </h2>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filtrar proyectos">
+              <button
+                type="button"
+                class="filter-chip active"
+                data-filter="all"
+                data-i18n="projects.filterAll"
+              >
+                Todos
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-filter="fullstack"
+                data-i18n="projects.filterFull"
+              >
+                Full Stack
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-filter="backend"
+                data-i18n="projects.filterBack"
+              >
+                Backend &amp; SQL
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-filter="frontend"
+                data-i18n="projects.filterFront"
+              >
+                Frontend &amp; IA
+              </button>
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            <!-- 1. SOBREMESA (Flagship Panorámico) -->
+            <article
+              class="project-card flagship-card spotlight-card tilt-card reveal"
+              data-category="fullstack frontend"
+              data-project-card="sobremesa"
+              data-delay="0"
+            >
+              <div class="project-media" data-open-modal="sobremesa">
+                <img
+                  src="images/sobremesa_img.png"
+                  alt="Captura del juego web Sobremesa Truco 1v1"
+                  loading="lazy"
+                />
+                <span class="media-pill live" data-i18n="projects.badgeLive"
+                  >● En vivo</span
+                >
+                <div class="media-hover-hud">
+                  <span data-i18n="projects.inspectHud"
+                    >Ver galería y arquitectura ↗</span
+                  >
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-top-meta">
+                  <span class="p-cat" data-i18n="projects.sobremesa.cat"
+                    >Flagship · Juego Web &amp; IA</span
+                  >
+                  <span class="p-year">2026</span>
+                </div>
+                <h3 class="project-title" data-i18n="projects.sobremesa.title">
+                  Sobremesa — Truco 1v1 contra IA
+                </h3>
+                <p class="project-desc" data-i18n="projects.sobremesa.short">
+                  Juego web de Truco argentino a 30 puntos sin dependencias, con
+                  motor de reglas propio y bot oponente impulsado por Monte
+                  Carlo y heurísticas.
+                </p>
+
+                <div class="tech-badges">
+                  <span class="tech-chip">JavaScript ES6+</span>
+                  <span class="tech-chip">HTML5</span>
+                  <span class="tech-chip">CSS3</span>
+                  <span class="tech-chip">Monte Carlo AI</span>
+                  <span class="tech-chip">Zero Deps</span>
+                </div>
+
+                <div class="project-actions">
+                  <a
+                    href="https://elese10.github.io/Sobremesa/public"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                    data-i18n="projects.playDemo"
+                    >Jugar Demo</a
+                  >
+                  <button
+                    type="button"
+                    class="btn btn-glass btn-sm"
+                    data-open-modal="sobremesa"
+                    data-i18n="projects.viewMore"
+                  >
+                    Ver más
+                  </button>
+                  <a
+                    href="https://github.com/elese10/Sobremesa"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-ghost btn-sm"
+                    data-i18n="projects.code"
+                    >Código</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. GAMEDATA -->
+            <article
+              class="project-card spotlight-card tilt-card reveal"
+              data-category="fullstack backend"
+              data-project-card="gamedata"
+              data-delay="80"
+            >
+              <div class="project-media" data-open-modal="gamedata">
+                <img
+                  src="images/gamedata_img.png"
+                  alt="Captura del catálogo de videojuegos de GameData"
+                  loading="lazy"
+                />
+                <span class="media-pill" data-i18n="projects.badgeGallery"
+                  >⊞ Galería (5 fotos)</span
+                >
+                <div class="media-hover-hud">
+                  <span data-i18n="projects.inspectHud"
+                    >Ver galería y arquitectura ↗</span
+                  >
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-top-meta">
+                  <span class="p-cat" data-i18n="projects.gamedata.cat"
+                    >Backend &amp; SQL</span
+                  >
+                  <span class="p-year">2026</span>
+                </div>
+                <h3 class="project-title" data-i18n="projects.gamedata.title">
+                  GameData — Plataforma de Videojuegos
+                </h3>
+                <p class="project-desc" data-i18n="projects.gamedata.short">
+                  Red social y catálogo interactivo de videojuegos con reseñas,
+                  listas personalizadas, autenticación por sesiones y roles de
+                  administración.
+                </p>
+
+                <div class="tech-badges">
+                  <span class="tech-chip">PHP</span>
+                  <span class="tech-chip">MySQL</span>
+                  <span class="tech-chip">SQL / 3NF</span>
+                  <span class="tech-chip">Sessions &amp; RBAC</span>
+                  <span class="tech-chip">JavaScript</span>
+                </div>
+
+                <div class="project-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-open-modal="gamedata"
+                    data-i18n="projects.viewMore"
+                  >
+                    Ver más
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-glass btn-sm is-disabled"
+                    disabled
+                    aria-disabled="true"
+                    title="Demo en YouTube próximamente"
+                    data-i18n="projects.watchDemo"
+                  >
+                    Ver Demo
+                  </button>
+                  <a
+                    href="https://github.com/elese10/GameData"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-ghost btn-sm"
+                    data-i18n="projects.code"
+                    >Código</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. E-COMMERCE -->
+            <article
+              class="project-card spotlight-card tilt-card reveal"
+              data-category="fullstack backend frontend"
+              data-project-card="ecommerce"
+              data-delay="140"
+            >
+              <div class="project-media" data-open-modal="ecommerce">
+                <!-- Imagen SVG temporal de vista previa hasta subir tus capturas reales en images/ -->
+                <img
+                  src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090a10'/%3E%3Cstop offset='100%25' stop-color='%23111625'/%3E%3C/linearGradient%3E%3ClinearGradient id='acc' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%232997ff'/%3E%3Cstop offset='100%25' stop-color='%2364d2ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23bg)'/%3E%3Cg stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1'%3E%3Cline x1='0' y1='90' x2='800' y2='90'/%3E%3Cline x1='0' y1='180' x2='800' y2='180'/%3E%3Cline x1='0' y1='270' x2='800' y2='270'/%3E%3Cline x1='0' y1='360' x2='800' y2='360'/%3E%3Cline x1='160' y1='0' x2='160' y2='450'/%3E%3Cline x1='320' y1='0' x2='320' y2='450'/%3E%3Cline x1='480' y1='0' x2='480' y2='450'/%3E%3Cline x1='640' y1='0' x2='640' y2='450'/%3E%3C/g%3E%3Crect x='56' y='44' width='688' height='362' rx='18' fill='%2312141d' stroke='%23ffffff' stroke-opacity='0.12'/%3E%3Crect x='56' y='44' width='688' height='44' rx='18' fill='%23171a26'/%3E%3Ccircle cx='84' cy='66' r='5' fill='%232997ff'/%3E%3Ccircle cx='102' cy='66' r='5' fill='%23ffffff' fill-opacity='0.2'/%3E%3Ccircle cx='120' cy='66' r='5' fill='%23ffffff' fill-opacity='0.2'/%3E%3Crect x='590' y='56' width='132' height='20' rx='10' fill='%232997ff' fill-opacity='0.18' stroke='%232997ff' stroke-opacity='0.5'/%3E%3Ctext x='656' y='70' text-anchor='middle' fill='%2364d2ff' font-family='monospace' font-size='11' font-weight='bold'%3EREST API · 200 OK%3C/text%3E%3Crect x='84' y='112' width='196' height='124' rx='12' fill='%23191d2b' stroke='%23ffffff' stroke-opacity='0.08'/%3E%3Crect x='100' y='128' width='164' height='54' rx='8' fill='url(%23acc)' fill-opacity='0.18'/%3E%3Crect x='100' y='194' width='110' height='10' rx='5' fill='%23f5f5f7' fill-opacity='0.8'/%3E%3Crect x='100' y='212' width='72' height='8' rx='4' fill='%2364d2ff' fill-opacity='0.75'/%3E%3Crect x='302' y='112' width='196' height='124' rx='12' fill='%23191d2b' stroke='%23ffffff' stroke-opacity='0.08'/%3E%3Crect x='318' y='128' width='164' height='54' rx='8' fill='%232997ff' fill-opacity='0.14'/%3E%3Crect x='318' y='194' width='122' height='10' rx='5' fill='%23f5f5f7' fill-opacity='0.8'/%3E%3Crect x='318' y='212' width='64' height='8' rx='4' fill='%2364d2ff' fill-opacity='0.75'/%3E%3Crect x='520' y='112' width='196' height='124' rx='12' fill='%23191d2b' stroke='%23ffffff' stroke-opacity='0.08'/%3E%3Crect x='536' y='128' width='164' height='54' rx='8' fill='%2364d2ff' fill-opacity='0.14'/%3E%3Crect x='536' y='194' width='98' height='10' rx='5' fill='%23f5f5f7' fill-opacity='0.8'/%3E%3Crect x='536' y='212' width='80' height='8' rx='4' fill='%2364d2ff' fill-opacity='0.75'/%3E%3Crect x='84' y='258' width='632' height='120' rx='14' fill='%230d0f17' stroke='%232997ff' stroke-opacity='0.3'/%3E%3Ctext x='400' y='310' text-anchor='middle' fill='%23f5f5f7' font-family='sans-serif' font-size='20' font-weight='bold'%3EE-Commerce Full Stack · Node.js + React + MySQL%3C/text%3E%3Ctext x='400' y='338' text-anchor='middle' fill='%23a1a1aa' font-family='monospace' font-size='13'%3EVista previa temporal · Capturas próximamente%3C/text%3E%3C/svg%3E"
+                  alt="Vista previa temporal del proyecto integrador E-commerce"
+                  loading="lazy"
+                />
+                <span class="media-pill" data-i18n="projects.badgePreview"
+                  >◈ Vista previa</span
+                >
+                <div class="media-hover-hud">
+                  <span data-i18n="projects.inspectHud"
+                    >Ver galería y arquitectura ↗</span
+                  >
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-top-meta">
+                  <span class="p-cat" data-i18n="projects.ecommerce.cat"
+                    >API REST &amp; Liderazgo</span
+                  >
+                  <span class="p-year">2024</span>
+                </div>
+                <h3 class="project-title" data-i18n="projects.ecommerce.title">
+                  E-commerce — Integrador Full Stack
+                </h3>
+                <p class="project-desc" data-i18n="projects.ecommerce.short">
+                  Tienda online desarrollada en equipo de 4 integrantes.
+                  Implementé el 90% de la API REST (~10 endpoints),
+                  autenticación por tokens y carrito de compras.
+                </p>
+
+                <div class="tech-badges">
+                  <span class="tech-chip">Node.js</span>
+                  <span class="tech-chip">Express</span>
+                  <span class="tech-chip">MySQL</span>
+                  <span class="tech-chip">React.js</span>
+                  <span class="tech-chip">REST API</span>
+                  <span class="tech-chip">Postman</span>
+                </div>
+
+                <div class="project-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-open-modal="ecommerce"
+                    data-i18n="projects.viewMore"
+                  >
+                    Ver más
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-glass btn-sm is-disabled"
+                    disabled
+                    aria-disabled="true"
+                    title="Demo en YouTube próximamente"
+                    data-i18n="projects.watchDemo"
+                  >
+                    Ver Demo
+                  </button>
+
+                  <!-- Desplegable de repositorios Frontend / Backend -->
+                  <div class="code-dropdown" data-code-dropdown>
+                    <button
+                      type="button"
+                      class="btn btn-ghost btn-sm code-dropdown-toggle"
+                      aria-expanded="false"
+                      aria-haspopup="true"
+                    >
+                      <span data-i18n="projects.code">Código</span>
+                      <svg
+                        class="dropdown-caret"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div class="code-dropdown-menu" role="menu">
+                      <a
+                        href="https://github.com/BauduccoT/tpf-pp-frontend"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="code-dropdown-item"
+                        role="menuitem"
+                      >
+                        <span class="repo-dot front" aria-hidden="true"></span>
+                        <span data-i18n="projects.codeFrontend"
+                          >Ver Frontend</span
+                        >
+                        <span class="repo-ext" aria-hidden="true">↗</span>
+                      </a>
+                      <a
+                        href="https://github.com/BauduccoT/tpi-backend"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="code-dropdown-item"
+                        role="menuitem"
+                      >
+                        <span class="repo-dot back" aria-hidden="true"></span>
+                        <span data-i18n="projects.codeBackend"
+                          >Ver Backend</span
+                        >
+                        <span class="repo-ext" aria-hidden="true">↗</span>
+                      </a>
                     </div>
+                  </div>
                 </div>
-                <div class="education" data-stagger>
-                    <article class="education-item" data-reveal>
-                        <p class="education-label">01 / ACTUALMENTE</p>
-                        <h3 class="education-title">Licenciatura en<br class="desktop-break"> Sistemas de Información</h3>
-                        <p class="education-place">Universidad · Universidad Champagnat (Mendoza, Argentina)</p>
-                        <p class="education-status is-live">En curso</p>
-                    </article>
-                    <article class="education-item" data-reveal>
-                        <p class="education-label">02 / FORMACIÓN TÉCNICA</p>
-                        <h3 class="education-title">Técnico en Programación</h3>
-                        <p class="education-place">Secundaria técnica · Colegio Tecnico Provincial Olga B De Arko (Ushuaia, Tierra Del Fuego. Argentina)</p>
-                        <p class="education-status">Egreso · 2024</p>
-                    </article>
-                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STACK TECNOLÓGICO -->
+      <section id="stack" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker" data-i18n="stack.kicker"
+                >Ecosistema técnico</span
+              >
+              <h2 class="section-title" data-split-text data-i18n="stack.title">
+                Stack Tecnológico
+              </h2>
             </div>
-            <div class="contact" id="contacto" data-line>
-                <div class="contact-row">
-                    <h2 class="contact-title" data-split>¿Construimos algo juntos?</h2>
-                    <div class="contact-actions">
-                        <a class="button button-primary" href="mailto:ezequielcarcamo49@mail.com">Mail ↗</a>
-                        <a class="button" href="https://www.linkedin.com/in/ezequiel-carcamo/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                        <a class="button" href="https://github.com/elese10" target="_blank" rel="noopener">GitHub ↗</a>
-                    </div>
-                </div>
-                <div class="contact-foot">
-                    <p>Ezequiel Carcamo / Portfolio personal</p>
-                    <p class="section-count">04 — 04</p>
-                </div>
+            <div class="stack-live-pill">
+              <span class="stack-live-dot" aria-hidden="true"></span>
+              <span data-i18n="stack.interactiveHint"
+                >Pasá el puntero o tocá una tecnología para inspeccionarla</span
+              >
             </div>
-        </section>
+          </div>
+
+          <div class="stack-grid" id="stackGrid">
+            <!-- 1. BACKEND & APIS -->
+            <article
+              class="stack-box spotlight-card is-expanded reveal"
+              data-delay="0"
+            >
+              <div class="stack-box-beam" aria-hidden="true"></div>
+              <div
+                class="stack-box-header"
+                role="button"
+                tabindex="0"
+                aria-expanded="true"
+              >
+                <div>
+                  <h3 class="stack-heading" data-i18n="stack.backendTitle">
+                    Backend &amp; APIs
+                  </h3>
+                  <p class="stack-desc" data-i18n="stack.backendDesc">
+                    Lógica de servidor, arquitectura MVT/REST, autenticación y
+                    rutas seguras.
+                  </p>
+                </div>
+                <div class="stack-header-meta">
+                  <span class="stack-count">06</span>
+                  <span class="stack-chevron" aria-hidden="true">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                    >
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="stack-collapsible">
+                <div class="logo-grid">
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="nodejs"
+                    style="--brand-rgb: 104, 160, 99; --item-idx: 0"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M12 2L21 7.2V16.8L12 22L3 16.8V7.2L12 2Z"
+                          fill="#68A063"
+                          fill-opacity="0.2"
+                          stroke="#68A063"
+                          stroke-width="1.8"
+                        />
+                        <text
+                          x="12"
+                          y="15"
+                          text-anchor="middle"
+                          fill="#8CC84B"
+                          font-family="monospace"
+                          font-weight="700"
+                          font-size="7.5"
+                        >
+                          JS
+                        </text>
+                      </svg>
+                    </span>
+                    <span class="logo-name">Node.js</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="express"
+                    style="--brand-rgb: 226, 232, 240; --item-idx: 1"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <rect
+                          x="2.5"
+                          y="4.5"
+                          width="19"
+                          height="15"
+                          rx="4"
+                          fill="#FFFFFF"
+                          fill-opacity="0.08"
+                          stroke="#E2E8F0"
+                          stroke-width="1.6"
+                        />
+                        <text
+                          x="12"
+                          y="14.5"
+                          text-anchor="middle"
+                          fill="#F8FAFC"
+                          font-family="monospace"
+                          font-weight="700"
+                          font-size="8"
+                        >
+                          ex
+                        </text>
+                      </svg>
+                    </span>
+                    <span class="logo-name">Express</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="python"
+                    style="--brand-rgb: 55, 118, 171; --item-idx: 2"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8V5.7H12V6.4H6.5C6.5 6.4 3.8 6.1 3.8 10.3C3.8 14.5 6.2 14.3 6.2 14.3H7.6V12.3C7.6 12.3 7.5 9.9 10 9.9H14.1C14.1 9.9 16.4 9.9 16.4 7.7V4.2C16.4 4.2 16.7 2 11.9 2Z"
+                          fill="#3776AB"
+                        />
+                        <path
+                          d="M12.1 22C16.2 22 15.9 20.2 15.9 20.2V18.3H12V17.6H17.5C17.5 17.6 20.2 17.9 20.2 13.7C20.2 9.5 17.8 9.7 17.8 9.7H16.4V11.7C16.4 11.7 16.5 14.1 14 14.1H9.9C9.9 14.1 7.6 14.1 7.6 16.3V19.8C7.6 19.8 7.3 22 12.1 22Z"
+                          fill="#FFD43B"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">Python</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="django"
+                    style="--brand-rgb: 44, 165, 102; --item-idx: 3"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <rect
+                          x="2.5"
+                          y="2.5"
+                          width="19"
+                          height="19"
+                          rx="5"
+                          fill="#092E20"
+                          stroke="#44B78B"
+                          stroke-width="1.6"
+                        />
+                        <text
+                          x="12"
+                          y="15.2"
+                          text-anchor="middle"
+                          fill="#44B78B"
+                          font-family="sans-serif"
+                          font-weight="800"
+                          font-size="9.5"
+                          letter-spacing="-0.5"
+                        >
+                          dj
+                        </text>
+                      </svg>
+                    </span>
+                    <span class="logo-name">Django</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="php"
+                    style="--brand-rgb: 119, 123, 180; --item-idx: 4"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <ellipse
+                          cx="12"
+                          cy="12"
+                          rx="10"
+                          ry="6.2"
+                          fill="#777BB4"
+                          fill-opacity="0.25"
+                          stroke="#8892BF"
+                          stroke-width="1.6"
+                        />
+                        <text
+                          x="12"
+                          y="14.3"
+                          text-anchor="middle"
+                          fill="#AEB2D5"
+                          font-family="sans-serif"
+                          font-weight="800"
+                          font-size="7.2"
+                        >
+                          php
+                        </text>
+                      </svg>
+                    </span>
+                    <span class="logo-name">PHP</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="rest"
+                    style="--brand-rgb: 41, 151, 255; --item-idx: 5"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#2997FF"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <polyline points="8 7 3 12 8 17"></polyline>
+                        <polyline points="16 7 21 12 16 17"></polyline>
+                        <line x1="14" y1="5" x2="10" y2="19"></line>
+                      </svg>
+                    </span>
+                    <span class="logo-name">APIs REST</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. BASES DE DATOS -->
+            <article
+              class="stack-box spotlight-card is-expanded reveal"
+              data-delay="80"
+            >
+              <div class="stack-box-beam" aria-hidden="true"></div>
+              <div
+                class="stack-box-header"
+                role="button"
+                tabindex="0"
+                aria-expanded="true"
+              >
+                <div>
+                  <h3 class="stack-heading" data-i18n="stack.dbTitle">
+                    Bases de Datos
+                  </h3>
+                  <p class="stack-desc" data-i18n="stack.dbDesc">
+                    Modelado entidad-relación, normalización, integridad
+                    referencial y consultas SQL.
+                  </p>
+                </div>
+                <div class="stack-header-meta">
+                  <span class="stack-count">04</span>
+                  <span class="stack-chevron" aria-hidden="true">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                    >
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="stack-collapsible">
+                <div class="logo-grid">
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="mysql"
+                    style="--brand-rgb: 0, 117, 143; --item-idx: 0"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#00A6C7"
+                        stroke-width="1.8"
+                      >
+                        <ellipse
+                          cx="12"
+                          cy="6"
+                          rx="7.5"
+                          ry="3"
+                          fill="#00758F"
+                          fill-opacity="0.28"
+                        />
+                        <path
+                          d="M4.5 6V12C4.5 13.66 7.86 15 12 15C16.14 15 19.5 13.66 19.5 12V6"
+                        />
+                        <path
+                          d="M4.5 12V18C4.5 19.66 7.86 21 12 21C16.14 21 19.5 19.66 19.5 18V12"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">MySQL</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="sql"
+                    style="--brand-rgb: 100, 210, 255; --item-idx: 1"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <rect
+                          x="2.5"
+                          y="4"
+                          width="19"
+                          height="16"
+                          rx="4"
+                          fill="#64D2FF"
+                          fill-opacity="0.14"
+                          stroke="#64D2FF"
+                          stroke-width="1.7"
+                        />
+                        <text
+                          x="12"
+                          y="14.6"
+                          text-anchor="middle"
+                          fill="#64D2FF"
+                          font-family="monospace"
+                          font-weight="700"
+                          font-size="7.4"
+                        >
+                          SQL
+                        </text>
+                      </svg>
+                    </span>
+                    <span class="logo-name">SQL</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="der"
+                    style="--brand-rgb: 56, 189, 248; --item-idx: 2"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#38BDF8"
+                        stroke-width="1.8"
+                      >
+                        <rect x="2.5" y="3.5" width="7" height="5.5" rx="1.5" />
+                        <rect x="14.5" y="15" width="7" height="5.5" rx="1.5" />
+                        <path d="M9.5 6.2H13V17.7H14.5" />
+                      </svg>
+                    </span>
+                    <span class="logo-name">Modelado DER</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="orm"
+                    style="--brand-rgb: 129, 140, 248; --item-idx: 3"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#818CF8"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      >
+                        <circle cx="6.5" cy="7" r="2.5" />
+                        <circle cx="17.5" cy="7" r="2.5" />
+                        <circle cx="12" cy="17.5" r="2.5" />
+                        <line x1="8.7" y1="8.3" x2="10.8" y2="15.2" />
+                        <line x1="15.3" y1="8.3" x2="13.2" y2="15.2" />
+                      </svg>
+                    </span>
+                    <span class="logo-name">ORM &amp; 3NF</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. FRONTEND & UI -->
+            <article
+              class="stack-box spotlight-card is-expanded reveal"
+              data-delay="140"
+            >
+              <div class="stack-box-beam" aria-hidden="true"></div>
+              <div
+                class="stack-box-header"
+                role="button"
+                tabindex="0"
+                aria-expanded="true"
+              >
+                <div>
+                  <h3 class="stack-heading" data-i18n="stack.frontTitle">
+                    Frontend &amp; UI
+                  </h3>
+                  <p class="stack-desc" data-i18n="stack.frontDesc">
+                    Interfaces responsivas, consumo asíncrono de APIs y
+                    arquitectura modular.
+                  </p>
+                </div>
+                <div class="stack-header-meta">
+                  <span class="stack-count">06</span>
+                  <span class="stack-chevron" aria-hidden="true">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                    >
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="stack-collapsible">
+                <div class="logo-grid">
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="html5"
+                    style="--brand-rgb: 227, 79, 38; --item-idx: 0"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M4 3L5.5 19.2L12 21L18.5 19.2L20 3H4Z"
+                          fill="#E34F26"
+                          fill-opacity="0.22"
+                          stroke="#E34F26"
+                          stroke-width="1.7"
+                        />
+                        <path
+                          d="M8 8H16L15.6 11.5H8.5L8.9 15.2L12 16.1L15.1 15.2L15.3 13.2"
+                          stroke="#FF784E"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">HTML5</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="css3"
+                    style="--brand-rgb: 21, 114, 182; --item-idx: 1"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M4 3L5.5 19.2L12 21L18.5 19.2L20 3H4Z"
+                          fill="#1572B6"
+                          fill-opacity="0.24"
+                          stroke="#33A9DC"
+                          stroke-width="1.7"
+                        />
+                        <path
+                          d="M8 8H16L15.5 12H9.2M15.3 12L14.9 15.5L12 16.3L9.1 15.5"
+                          stroke="#64D2FF"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">CSS3</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="javascript"
+                    style="--brand-rgb: 247, 223, 30; --item-idx: 2"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <rect
+                          x="3"
+                          y="3"
+                          width="18"
+                          height="18"
+                          rx="4"
+                          fill="#F7DF1E"
+                        />
+                        <text
+                          x="14.2"
+                          y="17.5"
+                          text-anchor="middle"
+                          fill="#0B0B0F"
+                          font-family="sans-serif"
+                          font-weight="900"
+                          font-size="9"
+                        >
+                          JS
+                        </text>
+                      </svg>
+                    </span>
+                    <span class="logo-name">JavaScript</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="react"
+                    style="--brand-rgb: 97, 218, 251; --item-idx: 3"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#61DAFB"
+                        stroke-width="1.5"
+                      >
+                        <circle cx="12" cy="12" r="2" fill="#61DAFB" />
+                        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" />
+                        <ellipse
+                          cx="12"
+                          cy="12"
+                          rx="9.5"
+                          ry="3.8"
+                          transform="rotate(60 12 12)"
+                        />
+                        <ellipse
+                          cx="12"
+                          cy="12"
+                          rx="9.5"
+                          ry="3.8"
+                          transform="rotate(120 12 12)"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">React.js</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="nextjs"
+                    style="--brand-rgb: 245, 245, 247; --item-idx: 4"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="9.2"
+                          fill="#0D0D12"
+                          stroke="#F5F5F7"
+                          stroke-width="1.6"
+                        />
+                        <path
+                          d="M9 15.5V8.5L16.5 18"
+                          stroke="#F5F5F7"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                        />
+                        <line
+                          x1="15"
+                          y1="8.5"
+                          x2="15"
+                          y2="13"
+                          stroke="#F5F5F7"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">Next.js</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="responsive"
+                    style="--brand-rgb: 52, 211, 153; --item-idx: 5"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#34D399"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect x="2.5" y="4.5" width="14" height="10.5" rx="2" />
+                        <rect
+                          x="14.5"
+                          y="9"
+                          width="7"
+                          height="10.5"
+                          rx="1.5"
+                          fill="#060609"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">UI Modular</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. ENTORNO & LENGUAJES BASE -->
+            <article
+              class="stack-box spotlight-card is-expanded reveal"
+              data-delay="200"
+            >
+              <div class="stack-box-beam" aria-hidden="true"></div>
+              <div
+                class="stack-box-header"
+                role="button"
+                tabindex="0"
+                aria-expanded="true"
+              >
+                <div>
+                  <h3 class="stack-heading" data-i18n="stack.toolsTitle">
+                    Entorno &amp; Lenguajes Base
+                  </h3>
+                  <p class="stack-desc" data-i18n="stack.toolsDesc">
+                    Control de versiones, testing de APIs, Linux Fedora y
+                    fundamentos.
+                  </p>
+                </div>
+                <div class="stack-header-meta">
+                  <span class="stack-count">06</span>
+                  <span class="stack-chevron" aria-hidden="true">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                    >
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="stack-collapsible">
+                <div class="logo-grid">
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="clang"
+                    style="--brand-rgb: 85, 136, 204; --item-idx: 0"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M12 2.2L20.5 7.1V16.9L12 21.8L3.5 16.9V7.1L12 2.2Z"
+                          fill="#283593"
+                          fill-opacity="0.35"
+                          stroke="#5C8DBC"
+                          stroke-width="1.7"
+                        />
+                        <text
+                          x="12"
+                          y="15.2"
+                          text-anchor="middle"
+                          fill="#A8C8EA"
+                          font-family="sans-serif"
+                          font-weight="800"
+                          font-size="9.5"
+                        >
+                          C
+                        </text>
+                      </svg>
+                    </span>
+                    <span class="logo-name">Lenguaje C</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="git"
+                    style="--brand-rgb: 240, 80, 50; --item-idx: 1"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <rect
+                          x="4.2"
+                          y="4.2"
+                          width="15.6"
+                          height="15.6"
+                          rx="3"
+                          transform="rotate(45 12 12)"
+                          fill="#F05032"
+                          fill-opacity="0.22"
+                          stroke="#F05032"
+                          stroke-width="1.7"
+                        />
+                        <circle cx="12" cy="8.5" r="1.4" fill="#F05032" />
+                        <circle cx="12" cy="15.5" r="1.4" fill="#F05032" />
+                        <circle cx="15.2" cy="12" r="1.4" fill="#F05032" />
+                        <path
+                          d="M12 8.5V15.5M12 10L15.2 12"
+                          stroke="#F05032"
+                          stroke-width="1.5"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">Git</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="github"
+                    style="--brand-rgb: 226, 232, 240; --item-idx: 2"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="#F5F5F7">
+                        <path
+                          fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">GitHub</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="linux"
+                    style="--brand-rgb: 60, 110, 180; --item-idx: 3"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="9.2"
+                          fill="#294172"
+                          fill-opacity="0.35"
+                          stroke="#51A2DA"
+                          stroke-width="1.7"
+                        />
+                        <path
+                          d="M13.5 7.5C11.6 7.5 10.3 8.9 10.3 10.8V14.2C10.3 15.8 9.2 16.8 7.8 16.8"
+                          stroke="#FFFFFF"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                        />
+                        <line
+                          x1="8.5"
+                          y1="12"
+                          x2="13.2"
+                          y2="12"
+                          stroke="#51A2DA"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">Linux Fedora</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="postman"
+                    style="--brand-rgb: 255, 108, 55; --item-idx: 4"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="9.2"
+                          fill="#FF6C37"
+                          fill-opacity="0.22"
+                          stroke="#FF6C37"
+                          stroke-width="1.7"
+                        />
+                        <path
+                          d="M8.5 15.5L15.5 8.5M15.5 8.5H10.5M15.5 8.5V13.5"
+                          stroke="#FF8A5B"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span class="logo-name">Postman</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="logo-item"
+                    data-tech="cli"
+                    style="--brand-rgb: 48, 209, 88; --item-idx: 5"
+                  >
+                    <span class="logo-icon-wrap">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#30D158"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect
+                          x="2.5"
+                          y="4"
+                          width="19"
+                          height="16"
+                          rx="3.5"
+                          fill="#30D158"
+                          fill-opacity="0.1"
+                        />
+                        <polyline points="7 9.5 10.5 12 7 14.5"></polyline>
+                        <line x1="12.5" y1="14.5" x2="17" y2="14.5"></line>
+                      </svg>
+                    </span>
+                    <span class="logo-name">Bash / CLI</span>
+                    <span class="logo-glow-dot"></span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Dock Telemetry Inspector en tiempo real -->
+          <div
+            class="stack-inspector-dock spotlight-card reveal"
+            id="stackInspectorDock"
+            data-delay="240"
+          >
+            <div class="stack-inspector-left">
+              <span class="inspector-badge" id="inspectorTechTag"
+                >DJANGO · PYTHON</span
+              >
+              <p class="inspector-text" id="inspectorTechDesc">
+                Arquitectura MVT, ORM relacional, rutas seguras, panel
+                administrativo y desarrollo backend escalable.
+              </p>
+            </div>
+            <div class="stack-inspector-right">
+              <span class="inspector-signal" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </span>
+              <span class="inspector-status" data-i18n="stack.readyLabel"
+                >22 tecnologías activas</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRAYECTORIA -->
+      <section id="trayectoria" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker" data-i18n="journey.kicker"
+                >Formación &amp; Antecedentes</span
+              >
+              <h2
+                class="section-title"
+                data-split-text
+                data-i18n="journey.title"
+              >
+                Trayectoria
+              </h2>
+            </div>
+
+            <div
+              class="segmented-control"
+              role="tablist"
+              aria-label="Filtrar trayectoria"
+            >
+              <span
+                class="segment-slider"
+                id="segmentSlider"
+                aria-hidden="true"
+              ></span>
+              <button
+                type="button"
+                class="segment-btn active"
+                data-tfilter="all"
+                data-i18n="journey.tabAll"
+              >
+                Todo
+              </button>
+              <button
+                type="button"
+                class="segment-btn"
+                data-tfilter="exp"
+                data-i18n="journey.tabExp"
+              >
+                Experiencia
+              </button>
+              <button
+                type="button"
+                class="segment-btn"
+                data-tfilter="edu"
+                data-i18n="journey.tabEdu"
+              >
+                Educación
+              </button>
+            </div>
+          </div>
+
+          <div class="journey-master-grid">
+            <aside class="journey-sidebar reveal" data-delay="0">
+              <div class="bento-credentials">
+                <div class="bento-stat spotlight-card">
+                  <div class="b-stat-top">
+                    <span class="b-stat-label" data-i18n="journey.b1Label"
+                      >Grado Universitario</span
+                    >
+                    <span
+                      class="b-stat-pill active"
+                      data-i18n="journey.b1Status"
+                      >En curso</span
+                    >
+                  </div>
+                  <h3 class="b-stat-value" data-i18n="journey.b1Value">
+                    Lic. en Sistemas de Información
+                  </h3>
+                  <p class="b-stat-sub" data-i18n="journey.b1Sub">
+                    Universidad Champagnat · 2.º año
+                  </p>
+                </div>
+
+                <div class="bento-stat spotlight-card">
+                  <div class="b-stat-top">
+                    <span class="b-stat-label" data-i18n="journey.b2Label"
+                      >Título Técnico</span
+                    >
+                    <span class="b-stat-pill" data-i18n="journey.b2Status"
+                      >Egresado</span
+                    >
+                  </div>
+                  <h3 class="b-stat-value" data-i18n="journey.b2Value">
+                    Técnico en Programación
+                  </h3>
+                  <p class="b-stat-sub" data-i18n="journey.b2Sub">
+                    Colegio Técnico Olga B. de Arko · 2018–2024
+                  </p>
+                </div>
+
+                <div class="bento-stat spotlight-card">
+                  <div class="b-stat-top">
+                    <span class="b-stat-label" data-i18n="journey.b3Label"
+                      >Certificación de Idioma</span
+                    >
+                    <span
+                      class="b-stat-pill active"
+                      data-i18n="journey.b3Status"
+                      >Verificado</span
+                    >
+                  </div>
+                  <h3 class="b-stat-value" data-i18n="journey.b3Value">
+                    Inglés B2 Upper-Intermediate
+                  </h3>
+                  <p class="b-stat-sub" data-i18n="journey.b3Sub">
+                    Cambridge English Test · Español Nativo
+                  </p>
+                </div>
+              </div>
+
+              <div class="competencies-strip spotlight-card">
+                <span class="comp-label" data-i18n="journey.compLabel"
+                  >Competencias Clave</span
+                >
+                <div class="comp-tags">
+                  <span data-i18n="journey.c1">Coordinación de equipos</span>
+                  <span data-i18n="journey.c2">Análisis de requerimientos</span>
+                  <span data-i18n="journey.c3">Diseño de APIs REST</span>
+                  <span data-i18n="journey.c4">Modelado relacional SQL</span>
+                  <span data-i18n="journey.c5">Resolución de problemas</span>
+                </div>
+              </div>
+            </aside>
+
+            <div class="timeline-wrapper" id="timelineWrapper">
+              <div class="timeline-track" aria-hidden="true">
+                <div class="timeline-progress-fill" id="timelineFill"></div>
+              </div>
+
+              <!-- Nodo 1 -->
+              <article
+                class="timeline-node reveal"
+                data-ttype="edu"
+                data-delay="40"
+              >
+                <span class="node-marker" aria-hidden="true"></span>
+                <div class="node-card spotlight-card">
+                  <div class="node-meta">
+                    <span class="node-badge accent" data-i18n="journey.badgeEdu"
+                      >Educación</span
+                    >
+                    <span class="node-date" data-i18n="journey.n1Date"
+                      >2026 — Actualidad · 2.º año</span
+                    >
+                  </div>
+                  <h3 class="node-title" data-i18n="journey.n1Title">
+                    Licenciatura en Sistemas de Información
+                  </h3>
+                  <p class="node-org">Universidad Champagnat · Mendoza</p>
+                  <p class="node-desc" data-i18n="journey.n1Desc">
+                    Ingeniería de software, estructuras de datos, algoritmia
+                    avanzada y arquitectura de sistemas de información.
+                  </p>
+                  <div class="node-tags">
+                    <span data-i18n="journey.n1Tag1"
+                      >Algoritmia &amp; Estructuras</span
+                    >
+                    <span data-i18n="journey.n1Tag2"
+                      >Ingeniería de Software</span
+                    >
+                    <span data-i18n="journey.n1Tag3"
+                      >Arquitectura de Sistemas</span
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <!-- Nodo 2 -->
+              <article
+                class="timeline-node reveal"
+                data-ttype="exp"
+                data-delay="80"
+              >
+                <span class="node-marker" aria-hidden="true"></span>
+                <div class="node-card spotlight-card">
+                  <div class="node-meta">
+                    <span class="node-badge" data-i18n="journey.badgeExp"
+                      >Experiencia</span
+                    >
+                    <span class="node-date" data-i18n="journey.n2Date"
+                      >2024 · 6 meses</span
+                    >
+                  </div>
+                  <h3 class="node-title" data-i18n="journey.n2Title">
+                    Pasante de Automatización y Mantenimiento Industrial
+                  </h3>
+                  <p class="node-org" data-i18n="journey.n2Org">
+                    Empresa manufacturera
+                  </p>
+                  <p class="node-desc" data-i18n="journey.n2Desc">
+                    Diagnóstico técnico y mantenimiento preventivo junto al
+                    equipo de ingeniería, trabajando con PLC, sensores y
+                    circuitos industriales.
+                  </p>
+                  <div class="node-tags">
+                    <span data-i18n="journey.n2Tag1">PLC &amp; Sensores</span>
+                    <span data-i18n="journey.n2Tag2">Diagnóstico Técnico</span>
+                    <span data-i18n="journey.n2Tag3"
+                      >Trabajo con Ingeniería</span
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <!-- Nodo 3 -->
+              <article
+                class="timeline-node reveal"
+                data-ttype="exp"
+                data-delay="120"
+              >
+                <span class="node-marker" aria-hidden="true"></span>
+                <div class="node-card spotlight-card">
+                  <div class="node-meta">
+                    <span class="node-badge" data-i18n="journey.badgeExp"
+                      >Experiencia</span
+                    >
+                    <span class="node-date" data-i18n="journey.n3Date"
+                      >2024 · Proyecto Formativo</span
+                    >
+                  </div>
+                  <h3 class="node-title" data-i18n="journey.n3Title">
+                    Relevamiento de Requerimientos con Clientes
+                  </h3>
+                  <p class="node-org" data-i18n="journey.n3Org">
+                    Institución educativa
+                  </p>
+                  <p class="node-desc" data-i18n="journey.n3Desc">
+                    Entrevistas técnicas a cinco clientes particulares para
+                    traducir necesidades de negocio en especificaciones
+                    funcionales documentadas.
+                  </p>
+                  <div class="node-tags">
+                    <span data-i18n="journey.n3Tag1">5 Clientes Reales</span>
+                    <span data-i18n="journey.n3Tag2">Análisis Funcional</span>
+                    <span data-i18n="journey.n3Tag3"
+                      >Documentación Técnica</span
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <!-- Nodo 4 -->
+              <article
+                class="timeline-node reveal"
+                data-ttype="exp"
+                data-delay="160"
+              >
+                <span class="node-marker" aria-hidden="true"></span>
+                <div class="node-card spotlight-card">
+                  <div class="node-meta">
+                    <span class="node-badge" data-i18n="journey.badgeExp"
+                      >Experiencia</span
+                    >
+                    <span class="node-date" data-i18n="journey.n4Date"
+                      >2024 · 6 meses</span
+                    >
+                  </div>
+                  <h3 class="node-title" data-i18n="journey.n4Title">
+                    Atención al Cliente y Gestión Operativa
+                  </h3>
+                  <p class="node-org">Comercio minorista</p>
+                  <p class="node-desc" data-i18n="journey.n4Desc">
+                    Operación de ventas, cobros, control de inventario y
+                    coordinación en equipo bajo rotación de roles.
+                  </p>
+                  <div class="node-tags">
+                    <span data-i18n="journey.n4Tag1">Gestión de Stock</span>
+                    <span data-i18n="journey.n4Tag2">Operación &amp; Caja</span>
+                    <span data-i18n="journey.n4Tag3">Rotación de Roles</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Nodo 5 -->
+              <article
+                class="timeline-node reveal"
+                data-ttype="edu"
+                data-delay="200"
+              >
+                <span class="node-marker" aria-hidden="true"></span>
+                <div class="node-card spotlight-card">
+                  <div class="node-meta">
+                    <span class="node-badge accent" data-i18n="journey.badgeEdu"
+                      >Educación</span
+                    >
+                    <span class="node-date">2018 — 2024</span>
+                  </div>
+                  <h3 class="node-title" data-i18n="journey.n5Title">
+                    Técnico en Programación
+                  </h3>
+                  <p class="node-org">
+                    Colegio Técnico Provincial Olga B. de Arko
+                  </p>
+                  <p class="node-desc" data-i18n="journey.n5Desc">
+                    Formación técnica integral en desarrollo de software, bases
+                    de datos relacionales, redes y lógica computacional.
+                  </p>
+                  <div class="node-tags">
+                    <span data-i18n="journey.n5Tag1"
+                      >Desarrollo Web &amp; SQL</span
+                    >
+                    <span data-i18n="journey.n5Tag2">Redes &amp; Sistemas</span>
+                    <span data-i18n="journey.n5Tag3">Lógica Computacional</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto" class="section">
+        <div class="container">
+          <div class="contact-banner spotlight-card reveal">
+            <div class="contact-copy">
+              <span class="section-kicker" data-i18n="contact.kicker"
+                >Contacto directo</span
+              >
+              <h2 data-i18n="contact.title">Construyamos algo juntos.</h2>
+              <p data-i18n="contact.desc">
+                Disponible para posiciones Junior Full Stack, Backend o Frontend
+                y pasantías
+              </p>
+            </div>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <span class="c-label" data-i18n="contact.emailLabel"
+                  >Correo electrónico</span
+                >
+                <div class="c-row">
+                  <a href="mailto:ezequielcarcamo49@gmail.com"
+                    >ezequielcarcamo49@gmail.com</a
+                  >
+                  <button
+                    type="button"
+                    class="copy-mini copy-trigger"
+                    data-copy="ezequielcarcamo49@gmail.com"
+                    data-i18n="contact.copy"
+                  >
+                    Copiar
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-socials">
+                <a
+                  href="https://github.com/elese10"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-btn"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/ezequiel-carcamo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-btn"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                    />
+                  </svg>
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
-    <div class="project-modal" id="project-modal" aria-hidden="true" hidden>
-    <button class="modal-close" type="button" aria-label="Cerrar modal" data-close-modal>×</button>
-    <article class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
-        <div class="modal-preview" id="modal-preview"></div>
-        <div class="modal-information">
-            <div class="modal-overview">
-                <p class="modal-eyebrow" id="modal-number"></p>
-                <h2 id="modal-title"></h2>
-                <h3 id="modal-tagline"></h3>
-                <p class="modal-description" id="modal-description"></p>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> Ezequiel Carcamo</span>
+        <span data-i18n="footer.note"
+          >Diseñado y desarrollado con HTML5, CSS3 y JavaScript.</span
+        >
+      </div>
+    </footer>
+
+    <!-- MODAL VISIONOS DE PROYECTOS CON CARRUSEL RESPONSIVE -->
+    <div
+      class="modal-backdrop"
+      id="projectModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pmTitle"
+    >
+      <div class="modal-window" id="modalWindow">
+        <div class="modal-top-rim" aria-hidden="true"></div>
+        <span class="modal-hud-corner tl" aria-hidden="true"></span>
+        <span class="modal-hud-corner tr" aria-hidden="true"></span>
+        <div class="modal-mobile-handle" aria-hidden="true"><span></span></div>
+
+        <div class="modal-header modal-stagger" style="--stagger: 0">
+          <div>
+            <div class="modal-kicker-row">
+              <span class="modal-kicker" id="pmKicker">Arquitectura</span>
+              <span class="modal-slide-counter" id="pmCounter">01 / 04</span>
+              <span class="modal-status-pill" id="pmStatusPill"
+                >2026 · En vivo</span
+              >
             </div>
-            <div class="modal-detail">
-                <h4>EL DESAFÍO</h4>
-                <p id="modal-challenge"></p>
-            </div>
-            <div class="modal-detail">
-                <h4>LA PROPUESTA</h4>
-                <p id="modal-approach"></p>
-            </div>
+            <h3 id="pmTitle">Proyecto</h3>
+          </div>
+          <button
+            type="button"
+            class="modal-close"
+            id="closeProjectModal"
+            aria-label="Cerrar ventana"
+          >
+            ✕
+          </button>
         </div>
-        <div class="modal-actions">
-            <p id="modal-tech"></p>
-            <a class="button button-primary" id="modal-repository" href="#" target="_blank" rel="noopener noreferrer">Ver GitHub ↗</a>
+
+        <div class="modal-scroll-area">
+          <div class="modal-widescreen-grid">
+            <!-- Columna izquierda: Carrusel multimedia adaptable -->
+            <div class="carousel-wrapper modal-stagger" style="--stagger: 1">
+              <div class="carousel-stage" id="carouselStage"></div>
+
+              <button
+                type="button"
+                class="carousel-zoom-btn"
+                id="carouselExpandBtn"
+                aria-label="Ampliar imagen"
+                title="Ampliar captura"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+
+              <div class="carousel-progress-track">
+                <div
+                  class="carousel-progress-fill"
+                  id="carouselProgressFill"
+                ></div>
+              </div>
+
+              <button
+                type="button"
+                class="carousel-arrow prev"
+                id="carouselPrev"
+                aria-label="Anterior"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="carousel-arrow next"
+                id="carouselNext"
+                aria-label="Siguiente"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+
+              <div class="carousel-footer-bar">
+                <span class="carousel-caption" id="carouselCaption"></span>
+                <div class="carousel-dots" id="carouselDots"></div>
+              </div>
+
+              <div class="carousel-thumbs" id="carouselThumbs"></div>
+            </div>
+
+            <!-- Columna derecha: Inspector técnico -->
+            <div
+              class="modal-inspector-column modal-stagger"
+              style="--stagger: 2"
+            >
+              <div class="modal-inspector-bar">
+                <div class="modal-tabs" role="tablist">
+                  <span
+                    class="modal-tab-slider"
+                    id="modalTabSlider"
+                    aria-hidden="true"
+                  ></span>
+                  <button
+                    type="button"
+                    class="modal-tab-btn active"
+                    data-mtab="overview"
+                    data-i18n="modal.tabOverview"
+                  >
+                    Resumen
+                  </button>
+                  <button
+                    type="button"
+                    class="modal-tab-btn"
+                    data-mtab="arch"
+                    data-i18n="modal.tabArch"
+                  >
+                    Arquitectura
+                  </button>
+                  <button
+                    type="button"
+                    class="modal-tab-btn"
+                    data-mtab="metrics"
+                    data-i18n="modal.tabMetrics"
+                  >
+                    Métricas
+                  </button>
+                </div>
+              </div>
+
+              <div class="modal-details-body">
+                <div class="modal-pane active" id="mpane-overview">
+                  <div class="pm-meta-pills" id="pmMetaPills"></div>
+                  <p class="pm-full-desc" id="pmFullDesc"></p>
+                  <div class="pm-tech-section">
+                    <span class="pm-mini-label" id="pmTechLabel"
+                      >Stack utilizado</span
+                    >
+                    <div class="pm-tech-row" id="pmTech"></div>
+                  </div>
+                </div>
+
+                <div class="modal-pane" id="mpane-arch">
+                  <div class="pm-highlights-box">
+                    <h4 id="pmHighlightsLabel">Arquitectura e Ingeniería</h4>
+                    <ul class="pm-points" id="pmPoints"></ul>
+                  </div>
+                  <div class="pm-arch-layers" id="pmArchLayers"></div>
+                </div>
+
+                <div class="modal-pane" id="mpane-metrics">
+                  <div class="pm-metrics-grid" id="pmMetricsGrid"></div>
+                  <p class="pm-telemetry-note" id="pmTelemetryNote"></p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <footer class="modal-footer">
-            <p id="modal-note"></p>
-        </footer>
-    </article>
-</div>
-</body>
+
+        <div
+          class="modal-footer modal-stagger"
+          id="pmActions"
+          style="--stagger: 3"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Visor Lightbox Fullscreen para inspeccionar capturas en cualquier pantalla -->
+    <div
+      class="lightbox-backdrop"
+      id="imageLightbox"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+    >
+      <button
+        type="button"
+        class="lightbox-close"
+        id="closeLightbox"
+        aria-label="Cerrar pantalla completa"
+      >
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="Captura ampliada del proyecto" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <!-- Toast de notificaciones -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js" defer></script>
+  </body>
 </html>
